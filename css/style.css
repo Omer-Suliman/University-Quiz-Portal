@@ -1,0 +1,245 @@
+/* =========================================================
+   Quiz Application Stylesheet
+   Theme: Modern Professional Dashboard (University Branding)
+   ========================================================= */
+
+/* --- Main branding colors and design tokens --- */
+:root {
+    --brand-navy: #003366;       /* Deep Navy Blue for headers/branding */
+    --brand-navy-light: #004080; /* Slightly lighter navy for hover states */
+    --action-red: #d9534f;       /* Soft Red for critical actions like Delete */
+    --action-red-hover: #c9302c; /* Darker red for hover */
+    --bg-light: #f7f9fa;         /* Very soft grey for dashboard background */
+    --card-white: #ffffff;       /* Pure white for content cards */
+    --text-main: #333333;        /* Dark grey for highly readable text */
+    --text-muted: #666666;       /* Muted text for secondary info */
+    --border-color: #dddddd;     /* Clean border lines for structure */
+    
+    /* Clean professional font stack */
+    --font-stack: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Global Reset & Foundation --- */
+body {
+    font-family: var(--font-stack);
+    margin: 0;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* 
+   We reset the previous AI-style gradients. 
+   Now utilizing solid professional colors. 
+*/
+body.admin-page {
+    background-color: var(--bg-light);
+    padding: 40px 20px;
+}
+
+body.quiz-page {
+    background-color: var(--brand-navy);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Layout & Whitespace --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Standard card layout for separating components naturally */
+.card {
+    background-color: var(--card-white);
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Soft, subtle shadow */
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.quiz-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--card-white);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+    color: var(--brand-navy);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* --- Form Elements --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--brand-navy);
+}
+
+/* Making inputs consistent and clean */
+input[type="text"], 
+input[type="number"], 
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus, 
+input[type="number"]:focus, 
+textarea:focus {
+    outline: none;
+    border-color: var(--brand-navy-light);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+/* standard primary action */
+.btn-primary {
+    background-color: var(--brand-navy);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-navy-light);
+}
+
+/* critical/delete action */
+.btn-danger {
+    background-color: var(--action-red);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: var(--action-red-hover);
+}
+
+/* Outline style buttons for quiz options */
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--brand-navy);
+    color: var(--brand-navy);
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+}
+
+.btn-outline:hover {
+    background-color: var(--brand-navy);
+    color: #fff;
+}
+
+/* Small sizing modifier for table buttons */
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* --- Table styling for better readability --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.data-table th, 
+.data-table td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.data-table th {
+    background-color: #f9fbfd;
+    color: var(--brand-navy);
+    font-weight: 600;
+}
+
+/* Slight row highlight on hover for visual tracking */
+.data-table tbody tr:hover {
+    background-color: #fbfbfb;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.actions-cell .btn {
+    margin-right: 5px;
+}
+
+/* --- Systems & Feedback Alerts --- */
+.alert {
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #e2f3e5;
+    color: #1e7e34;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8dbdf;
+    color: #bd2130;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- Original Quiz View Components --- */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#result-container {
+    display: none;
+    text-align: center;
+}
+
+.score-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--brand-navy);
+    margin: 20px 0;
+}
+
+.progress {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
